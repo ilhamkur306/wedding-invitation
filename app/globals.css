@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
+@theme {
+  --font-serif: var(--font-playfair);
+  --font-cursive: var(--font-great-vibes);
+  --font-sans: var(--font-lato);
+  --font-cinzel: var(--font-cinzel);
+  
+  --color-jawa-brown: #4A3426;
+  --color-jawa-dark-brown: #2D1E15;
+  --color-jawa-gold: #C6A87C;
+  --color-jawa-gold-light: #E5D5B7;
+  --color-jawa-cream: #FDF8F0;
+  --color-jawa-bg: #FDF8F0;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #4A3426;
+  --foreground: #4A3426;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  /* Custom Cursor */
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23C6A87C" stroke="%234A3426" stroke-width="1.5"><circle cx="12" cy="12" r="8" /></svg>') 12 12, auto;
+}
+
+/* Texture Overlay & Batik Pattern */
+.texture-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40; /* Below modals (50) but above content */
+  /* Subtle Kawung-inspired pattern + Noise */
+  background-color: transparent;
+  background-image: 
+    radial-gradient(circle at 50% 50%, transparent 8px, rgba(198, 168, 124, 0.08) 8.5px, rgba(198, 168, 124, 0.08) 9.5px, transparent 10px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 40px 40px, auto;
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+/* Reusable Batik Pattern for specific elements */
+.bg-batik-subtle {
+  background-image: 
+    radial-gradient(circle at 50% 50%, transparent 8px, rgba(198, 168, 124, 0.05) 8.5px, rgba(198, 168, 124, 0.05) 9.5px, transparent 10px);
+  background-size: 30px 30px;
+}
+
+.bg-batik-dark {
+  background-image: 
+    radial-gradient(circle at 50% 50%, transparent 8px, rgba(198, 168, 124, 0.1) 8.5px, rgba(198, 168, 124, 0.1) 9.5px, transparent 10px);
+  background-size: 30px 30px;
+}
+
+.border-frame {
+  @apply relative;
+}
+.border-frame::before {
+  content: "";
+  @apply absolute inset-2 md:inset-4 border border-jawa-gold opacity-50 pointer-events-none rounded-3xl z-10;
+}
+.border-frame::after {
+  content: "";
+  @apply absolute inset-3 md:inset-6 border-2 border-dashed border-jawa-gold/30 pointer-events-none rounded-[1.2rem] z-10;
+}
+
+/* Gold Gradient Text */
+.text-gradient-gold {
+  background: linear-gradient(to right, #C6A87C, #E5D5B7, #C6A87C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.scroll-icon-anim {
+  animation: bounceSlow 2s infinite;
+}
+
+@keyframes pulseSlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spinSlow 20s linear infinite reverse;
+}
+
+/* Hover Effects */
+a, button {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23C6A87C" stroke="%232C241B" stroke-width="1.5"><circle cx="12" cy="12" r="10" opacity="0.5"/><circle cx="12" cy="12" r="5" /></svg>') 12 12, pointer;
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#C6A87C] via-[#E5D3B3] to-[#C6A87C];
+  }
+  .animate-ping-slow {
+    animation: ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  .translate-z-\[-20px\] {
+    transform: translateZ(-20px);
+  }
+  .translate-z-\[-10px\] {
+    transform: translateZ(-10px);
+  }
+  .translate-z-\[20px\] {
+    transform: translateZ(20px);
+  }
+  .translate-z-\[50px\] {
+    transform: translateZ(50px);
+  }
+  .translate-z-\[100px\] {
+    transform: translateZ(100px);
+  }
 }
